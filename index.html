@@ -535,6 +535,253 @@
       text-align: center;
       line-height: 1.4;
     }
+
+    /* Modal overlays */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-content {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .modal-close-btn {
+      float: right;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    
+    /* Reconciliation list */
+    .recon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .recon-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .recon-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .recon-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .recon-badge {
+      font-size: 9px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-error {
+      background: rgba(244, 63, 94, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+    .badge-warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .badge-info {
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    .recon-comparison {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding: 4px 0;
+    }
+    .recon-action {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      border-top: 1px dashed rgba(255,255,255,0.05);
+      padding-top: 6px;
+      margin-top: 4px;
+    }
+
+    /* Eligibility styling */
+    .eligibility-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(0, 0, 0, 0.3));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .eligibility-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .eligibility-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #fff;
+    }
+    .eligibility-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .eligibility-list li::before {
+      content: "• ";
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Validation & Preparation styles */
+    .validation-report {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .validation-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .validation-status-icon {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Guided Filing Steps */
+    .filing-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .step-box {
+      display: flex;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .step-content {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .step-title {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .step-link {
+      color: #818cf8;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Donation options */
+    .donation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .donation-option-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .donation-option-btn.selected {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.15);
+    }
+    .donation-option-btn p {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .donation-option-btn span {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .custom-donation-box {
+      margin-top: 10px;
+      display: none;
+    }
+    
+    /* Footer links */
+    .legal-footer {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+      font-size: 11px;
+    }
+    .legal-footer span {
+      color: var(--primary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -564,6 +811,9 @@
         <button id="sim-my-password" onclick="simulateUpload('my_password.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate my_password.pdf</button>
         <button id="sim-part-a" onclick="simulateUpload('form_16_part_a.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate form_16_part_a.pdf</button>
         <button id="sim-part-b" onclick="simulateUpload('form_16_part_b.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate form_16_part_b.pdf</button>
+        <button id="sim-wipro" onclick="simulateUpload('wipro_form_16.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate wipro_form_16.pdf</button>
+        <button id="sim-ais" onclick="simulateUpload('ais.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate ais.pdf</button>
+        <button id="sim-broker" onclick="simulateUpload('broker_gains.xlsx')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate broker_gains.xlsx</button>
       </div>
     </div>
   </div>
@@ -573,28 +823,24 @@
     <div class="mobile-notch"></div>
     <div class="app-viewport">
       
-      <!-- SCREEN 1: UPLOAD SCREEN -->
-      <div id="screen-upload" class="app-screen active">
-        <div class="app-header" style="padding-left: 0; padding-right: 0; display: flex; align-items: center; gap: 10px;">
+      <!-- SCREEN 1: STEP 1 - FORM 16 UPLOAD -->
+      <div id="screen-step1" class="app-screen active">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
           <img src="./assets/icon.png" alt="Logo" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
           <div>
             <span class="app-title">Tax Crab</span>
-            <p class="app-subtitle">Select Documents to Compare Slabs</p>
+            <p class="app-subtitle">Step 1: Form 16 Details</p>
           </div>
         </div>
 
         <div class="card" style="margin-bottom: 16px;">
-          <h3 class="card-title">1. Form 16 PDF(s)</h3>
-          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload your Form 16. We automatically detect and parse both Part A (TDS details) and Part B (Salary & Deductions). You can upload multiple Form 16s if you switched jobs.</p>
+          <h3 class="card-title">Upload Form 16 Part A + B</h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload Form 16. We automatically detect and parse both Part A and Part B. Multiple Form 16s are supported if you switched jobs.</p>
           
-          <div id="form16-list" style="margin-bottom: 12px;">
-            <!-- Uploaded Form 16s will appear here -->
-          </div>
-
           <div class="upload-area" id="form16-upload-area">
             <span class="upload-icon">📄</span>
             <p id="form16-upload-text">Select Form 16 PDF</p>
-            <small>Supports TRACES Form 16 Part A and Part B</small>
+            <small>Supports TRACES Form 16 PDF</small>
             <input type="file" id="form16-file" class="file-input" accept=".pdf" onchange="handleForm16Upload(event)">
           </div>
           
@@ -606,6 +852,7 @@
           </div>
         </div>
 
+        <!-- Missing Part Card -->
         <div class="card" id="missing-part-card" style="margin-bottom: 16px; display: none; border-color: rgba(234, 179, 8, 0.4); background: rgba(234, 179, 8, 0.05);">
           <h3 class="card-title text-warning" id="missing-part-label">Upload Missing Part</h3>
           <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;" id="missing-part-desc">Upload the missing part of Form 16.</p>
@@ -620,56 +867,140 @@
           </div>
         </div>
 
-        <div class="card" style="margin-bottom: 16px;">
-          <h3 class="card-title">2. AIS PDF (Annual Information Statement)</h3>
-          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload your AIS from the Income Tax Portal. Parses dividend, interest, and other income sources to cross-verify with Form 16.</p>
-          <div class="form-group" style="margin-bottom: 12px;">
-            <label class="form-label">PDF Password <span style="color: #64748b; font-weight: 400;">(PAN in lowercase + DOB ddmmyyyy)</span></label>
-            <input type="password" id="ais-password" class="form-control" placeholder="e.g. abcde1234f01011990" value="">
+        <!-- Dynamic Parsed Form 16 Listing & Wizard Trigger -->
+        <div id="form16-parsed-info-container" style="display: none; margin-top: 12px;">
+          <div class="card" style="border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.04); margin-bottom: 16px;">
+            <h3 class="card-title text-green" style="margin-bottom: 8px;">Parsed Employer Details</h3>
+            <div id="form16-parsed-list">
+              <!-- Dynamically populated -->
+            </div>
+            
+            <!-- Combined summary card for >1 Form 16 -->
+            <div id="form16-combined-summary" style="display: none; border-top: 1px dashed rgba(255,255,255,0.1); margin-top: 12px; padding-top: 12px;">
+              <p style="font-size: 13px; font-weight: 700; color: #fff;">Combined Totals:</p>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Total Income: <span id="f16-combined-income" style="color: #fff; font-weight: 600;">₹0</span></p>
+              <p style="font-size: 12px; color: var(--text-muted);">Total Tax Collected (TDS): <span id="f16-combined-tds" style="color: var(--success); font-weight: 600;">₹0</span></p>
+            </div>
           </div>
-          <div class="upload-area">
-            <span class="upload-icon">🏛️</span>
-            <p>Select AIS PDF</p>
-            <small>Password-protected PDF supported</small>
-            <input type="file" id="ais-file" class="file-input" accept=".pdf" onchange="handleAisUpload(event)">
-          </div>
-          <div id="ais-status" class="upload-status">
-            <span>🏛️ AIS.pdf (Parsed)</span>
-            <span class="text-green">✓</span>
+
+          <!-- Wizard transition -->
+          <div class="card" style="margin-bottom: 20px;">
+            <p style="font-size: 13px; font-weight: 600; color: #cbd5e1; margin-bottom: 12px; text-align: center;">Do you have another Form 16 to upload?</p>
+            <div style="display: flex; gap: 12px;">
+              <button type="button" class="btn btn-secondary" onclick="addAnotherForm16()" style="flex: 1; padding: 10px; font-size: 13px;">Yes, Add</button>
+              <button type="button" class="btn btn-success" onclick="goToStep2()" style="flex: 1; padding: 10px; font-size: 13px;">No, Skip/Next</button>
+            </div>
           </div>
         </div>
-
-        <div class="card" style="margin-bottom: 24px;">
-          <h3 class="card-title">3. Capital Gains Excel (Optional)</h3>
-          <div class="upload-area">
-            <span class="upload-icon">📊</span>
-            <p>Upload Broker Statement</p>
-            <small>Zerodha, Upstox, Groww, ICICI Direct</small>
-            <input type="file" id="broker-file" class="file-input" accept=".xlsx,.xls,.csv" onchange="handleBrokerUpload(event)">
-          </div>
-          <div id="broker-status" class="upload-status">
-            <span>📊 zerodha_cg.xlsx (Parsed)</span>
-            <span class="text-green">✓</span>
-          </div>
-        </div>
-
-        <button type="button" class="btn btn-primary" id="btn-calculate" onclick="goToDashboard()" style="margin-bottom: 20px;" disabled>
-          Compare Regimes & Calculate
-        </button>
 
         <div class="privacy-badge">
           🔒 Offline Parsing: Files are processed locally. No storage upload or cloud sending.
         </div>
       </div>
 
-      <!-- SCREEN 2: DASHBOARD SCREEN -->
+      <!-- SCREEN 2: STEP 2 - AIS & BROKER DOWNLOADS -->
+      <div id="screen-step2" class="app-screen">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="./assets/icon.png" alt="Logo" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+            <div>
+              <span class="app-title">Tax Crab</span>
+              <p class="app-subtitle">Step 2: AIS & Investment Info</p>
+            </div>
+          </div>
+          <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="goToStep1()">← Back</button>
+        </div>
+
+        <!-- AIS PDF Card -->
+        <div class="card" style="margin-bottom: 16px;">
+          <h3 class="card-title">Upload AIS PDF</h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload AIS to get dividend and interest income for slab comparison.</p>
+          
+          <div class="upload-area" id="ais-upload-area">
+            <span class="upload-icon">🏛️</span>
+            <p id="ais-upload-text">Select AIS PDF</p>
+            <small>Password-protected PDF supported</small>
+            <input type="file" id="ais-file" class="file-input" accept=".pdf" onchange="handleAisUpload(event)">
+          </div>
+
+          <!-- Hidden password prompt container for AIS -->
+          <div id="ais-password-prompt" style="display: none; margin-top: 12px; padding: 12px; border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 8px; background: rgba(234, 179, 8, 0.05);">
+            <p style="font-size: 12px; color: #fbbf24; margin-bottom: 8px;"><strong>Password Required</strong><br/>This AIS PDF is protected (PAN lowercase + DOB ddmmyyyy).</p>
+            <input type="password" id="ais-password-input" class="form-control" placeholder="Enter AIS Password" style="margin-bottom: 8px;">
+            <button type="button" class="btn btn-primary" onclick="submitAisPassword()" style="font-size: 12px; padding: 6px 12px;">Unlock & Parse</button>
+          </div>
+
+          <div id="ais-status" class="upload-status">
+            <span>🏛️ AIS.pdf (Parsed)</span>
+            <span class="text-green">✓</span>
+          </div>
+        </div>
+
+        <!-- Parsed AIS Summary (Only visible when parsed) -->
+        <div id="ais-parsed-summary-card" class="card" style="display: none; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.04); margin-bottom: 16px;">
+          <h3 class="card-title text-green" style="margin-bottom: 8px;">Parsed AIS Income</h3>
+          <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 4px;">Dividend Income: <span id="ais-parsed-dividend" style="font-weight: 700; color: #fff;">₹0</span></p>
+          <p style="font-size: 13px; color: #cbd5e1;">Interest Income: <span id="ais-parsed-interest" style="font-weight: 700; color: #fff;">₹0</span></p>
+        </div>
+
+        <!-- Broker Statement Card (Visible only after AIS is parsed) -->
+        <div id="broker-card-container" style="display: none; margin-bottom: 20px;">
+          <div class="card" style="margin-bottom: 16px;">
+            <h3 class="card-title">Upload Broker Excel</h3>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload broker statement (Excel/CSV) for dividend and mutual funds/stock sale transactions.</p>
+            
+            <div class="upload-area">
+              <span class="upload-icon">📊</span>
+              <p>Upload Broker Excel / CSV</p>
+              <small>Zerodha, Upstox, Groww, ICICI Direct</small>
+              <input type="file" id="broker-file" class="file-input" accept=".xlsx,.xls,.csv" onchange="handleBrokerUpload(event)">
+            </div>
+            <div id="broker-status" class="upload-status">
+              <span>📊 zerodha_cg.xlsx (Parsed)</span>
+              <span class="text-green">✓</span>
+            </div>
+          </div>
+
+          <!-- Parsed Broker Summary -->
+          <div id="broker-parsed-summary-card" class="card" style="display: none; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.04); margin-bottom: 16px;">
+            <h3 class="card-title text-green" style="margin-bottom: 8px;">Parsed Broker Statement</h3>
+            <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 4px;">Broker: <span id="broker-parsed-name" style="font-weight: 700; color: #fff;">-</span></p>
+            <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 4px;">Short-Term Gains (STCG): <span id="broker-parsed-stcg" style="font-weight: 700; color: #fff;">₹0</span></p>
+            <p style="font-size: 13px; color: #cbd5e1;">Long-Term Gains (LTCG): <span id="broker-parsed-ltcg" style="font-weight: 700; color: #fff;">₹0</span></p>
+          </div>
+
+          <!-- Calculate Button -->
+          <button type="button" class="btn btn-primary" id="btn-calculate" onclick="goToDashboard()" style="margin-bottom: 20px;">
+            Compare Regimes & Calculate
+          </button>
+        </div>
+
+        <div class="privacy-badge">
+          🔒 Offline Parsing: Files are processed locally. No storage upload or cloud sending.
+        </div>
+      </div>
+
+      <!-- SCREEN 3: DASHBOARD SCREEN (RESULTS) -->
       <div id="screen-dashboard" class="app-screen">
-        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 12px;">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <span class="app-title" style="font-size: 18px;">Tax Dashboard</span>
             <p class="app-subtitle">FY 2025-26 (AY 2026-27)</p>
           </div>
           <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="goToUpload()">Reset</button>
+        </div>
+
+        <!-- Premium Regime Toggle -->
+        <div style="display: flex; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 4px; margin-bottom: 16px;">
+          <button id="toggle-new-regime" type="button" class="btn btn-secondary" onclick="setActiveRegime('NEW')" style="flex: 1; padding: 8px 12px; font-size: 13px; border-radius: 8px; border: none; font-weight: 600; margin-right: 4px; background: var(--primary); transition: all 0.2s;">New Regime</button>
+          <button id="toggle-old-regime" type="button" class="btn btn-secondary" onclick="setActiveRegime('OLD')" style="flex: 1; padding: 8px 12px; font-size: 13px; border-radius: 8px; border: none; font-weight: 600; background: transparent; transition: all 0.2s;">Old Regime</button>
+        </div>
+
+        <!-- Highlighted Tax Balance Card (Refund/Due Status) -->
+        <div id="tax-balance-highlight-card" class="card" style="margin-bottom: 16px; text-align: center; border-width: 2px; transition: all 0.3s ease;">
+          <p id="tax-balance-label" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;">TAX STATUS (SELECTED REGIME)</p>
+          <h2 id="tax-balance-amount" style="font-size: 28px; font-weight: 800; margin-bottom: 4px;">Refund ₹0</h2>
+          <p id="tax-balance-desc" style="font-size: 12px; color: #cbd5e1;">Your TDS fully covers your tax liability.</p>
         </div>
 
         <!-- Recommended Regime Banner -->
@@ -824,59 +1155,224 @@
           </table>
         </div>
 
-        <!-- Pay Button -->
-        <button type="button" class="btn btn-primary" onclick="goToPayment()" style="margin-bottom: 12px;">
-          ✨ Unlock Pre-Filled ITR JSON
+        <!-- Reconcile Button -->
+        <button type="button" class="btn btn-primary" onclick="goToReconciliation()" style="margin-bottom: 12px;">
+          🔍 Review & Reconcile (AIS)
         </button>
       </div>
 
-      <!-- SCREEN 3: PAYMENT SCREEN -->
+      <!-- SCREEN 4: RECONCILIATION & ELIGIBILITY SCREEN -->
+      <div id="screen-reconciliation" class="app-screen">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="./assets/icon.png" alt="Logo" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+            <div>
+              <span class="app-title" style="font-size: 16px;">Reconciliation</span>
+              <p class="app-subtitle">Form 16 vs AIS Records</p>
+            </div>
+          </div>
+          <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="goToDashboard()">← Back</button>
+        </div>
+
+        <!-- Eligibility Card -->
+        <div class="eligibility-card">
+          <div class="eligibility-header">
+            <span style="font-size: 11px; font-weight: 800; color: #fff; letter-spacing: 0.5px;">ITR ELIGIBILITY CHECK</span>
+            <span id="eligibility-itr-type" class="eligibility-badge">ITR-1</span>
+          </div>
+          <ul id="eligibility-reasons-list" class="eligibility-list" style="margin-bottom: 8px;">
+            <!-- Populate dynamically -->
+          </ul>
+          <p id="eligibility-recommendation" style="font-size: 11px; color: var(--text-muted); line-height: 1.4; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; margin-top: 8px;"></p>
+        </div>
+
+        <!-- Discrepancy Reconciliation List -->
+        <div class="card">
+          <h3 class="card-title">Reconciliation Findings</h3>
+          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">We matched Form 16 statements against AIS reporting records. Tap findings for suggestions.</p>
+          <div id="reconciliation-findings-list" class="recon-list">
+            <!-- Populate dynamically -->
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-success" onclick="goToPayment()" style="margin-bottom: 12px;">
+          Proceed to Filing JSON Prep
+        </button>
+      </div>
+
+      <!-- SCREEN 5: DONATION / PAYMENT SCREEN -->
       <div id="screen-payment" class="app-screen">
-        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 24px;">
-          <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="backToDashboard()">← Back</button>
+        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <span class="app-title" style="font-size: 16px;">Support Dev</span>
+          <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="goToReconciliation()">← Back</button>
         </div>
 
-        <div style="text-align: center; margin-bottom: 28px;">
-          <h2 class="premium-title">Go Pro</h2>
-          <p class="premium-subtitle">Unlocks instant pre-filled ITR filing forms</p>
+        <div style="text-align: center; margin-bottom: 16px;">
+          <h2 class="premium-title" style="font-size: 24px;">Support Development ❤️</h2>
+          <p class="premium-subtitle" style="font-size: 11px; margin-bottom: 4px;">TaxMate AI is free, offline, and ad-free. Support us voluntarily!</p>
         </div>
 
-        <div class="card" style="border: 2px solid var(--primary); background: rgba(99,102,241,0.08);">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
-            <span style="font-size: 16px; font-weight: 800; color: #fff;">PRO LICENSE</span>
-            <span style="font-size: 24px; font-weight: 800; color: #fff;">₹499 <small style="font-size: 11px; color: var(--text-muted); font-weight: 400;">/ one-time</small></span>
+        <div class="card">
+          <h3 class="card-title">Select Contribution Tier</h3>
+          <div class="donation-grid">
+            <div class="donation-option-btn" onclick="selectDonationTier(99, this)">
+              <p>₹99</p>
+              <span>Basic Support</span>
+            </div>
+            <div class="donation-option-btn selected" onclick="selectDonationTier(199, this)">
+              <p>₹199</p>
+              <span>Silver Tier</span>
+            </div>
+            <div class="donation-option-btn" onclick="selectDonationTier(499, this)">
+              <p>₹499</p>
+              <span>Gold Tier</span>
+            </div>
+            <div class="donation-option-btn" onclick="selectDonationTier('custom', this)">
+              <p>Custom</p>
+              <span>Any Amount</span>
+            </div>
           </div>
 
-          <div class="premium-feature-list">
-            <div class="premium-feature-item">
-              <span>✓</span> Export ITR-1 & ITR-2 pre-filled JSON
+          <div id="custom-donation-input-container" class="form-group custom-donation-box">
+            <label class="form-label">Enter Custom Amount (₹)</label>
+            <input type="number" id="inp-custom-donation" class="form-control" placeholder="Enter amount (e.g. 999)" value="999">
+          </div>
+
+          <div class="premium-feature-list" style="margin-top: 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <div class="premium-feature-item" style="font-size: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="color: var(--success); font-weight: bold;">✓</span> Unlocks Pre-Filled ITR JSON
             </div>
-            <div class="premium-feature-item">
-              <span>✓</span> Auto-calculates short/long term gains
+            <div class="premium-feature-item" style="font-size: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="color: var(--success); font-weight: bold;">✓</span> Auto-calculates short/long term gains
             </div>
-            <div class="premium-feature-item">
-              <span>✓</span> 100% offline security & data storage
-            </div>
-            <div class="premium-feature-item">
-              <span>✓</span> 0% advertisements. 100% focused utility.
+            <div class="premium-feature-item" style="font-size: 12px; display: flex; align-items: center; gap: 8px;">
+              <span style="color: var(--success); font-weight: bold;">✓</span> Keep this app 100% offline & ad-free
             </div>
           </div>
 
-          <button type="button" class="btn btn-success" onclick="triggerGooglePlayPayment()" style="margin-top: 14px;">
-            🚀 Pay with Google Play
+          <button type="button" class="btn btn-success" onclick="triggerGooglePlayPayment()" style="margin-top: 10px;">
+            🚀 Complete Voluntary Donation
           </button>
-          
-          <div style="font-size: 10px; color: var(--text-muted); text-align: center; margin-top: 8px;">
-            Google Play billing services. Transact securely.
-          </div>
-        </div>
-
-        <div class="privacy-badge" style="margin-top: 24px;">
-          Your purchase keeps this app ad-free and protects user data from advertising platforms. Thank you for your support!
         </div>
       </div>
 
+      <!-- SCREEN 6: VALIDATION & FILING SCREEN -->
+      <div id="screen-filing" class="app-screen">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <span class="app-title" style="font-size: 18px;">Return Preparation</span>
+            <p class="app-subtitle">Pre-flight Validation & Assistant</p>
+          </div>
+          <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="goToUpload()">Reset</button>
+        </div>
+
+        <!-- Validation Engine Report -->
+        <div class="card">
+          <h3 class="card-title">Pre-Flight Validation Report</h3>
+          <div id="validation-report-container" class="validation-report">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- JSON File Actions -->
+        <div class="card" id="json-download-card" style="border: 2px solid var(--success); background: rgba(16, 185, 129, 0.05); margin-bottom: 20px;">
+          <h3 class="card-title text-green">ITR JSON Ready</h3>
+          <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">Your pre-filled ITR JSON file conforms to e-Filing Schema requirements.</p>
+          <button type="button" class="btn btn-success" onclick="downloadItrJson()">
+            📥 Download ITR JSON
+          </button>
+        </div>
+
+        <!-- Guided Filing Assistant -->
+        <div class="card">
+          <h3 class="card-title">Guided Filing Workflow</h3>
+          <div class="filing-steps">
+            <div class="step-box">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <p class="step-title">Open Income Tax Portal</p>
+                Open <span class="step-link" onclick="window.open('https://www.incometax.gov.in', '_blank')">incometax.gov.in</span> in your browser.
+              </div>
+            </div>
+            <div class="step-box">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <p class="step-title">Login with PAN</p>
+                Authenticate securely using your PAN credentials.
+              </div>
+            </div>
+            <div class="step-box">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <p class="step-title">Navigate to Filing</p>
+                Go to <strong>e-File</strong> → <strong>Income Tax Return</strong> → <strong>File Income Tax Return</strong>.
+              </div>
+            </div>
+            <div class="step-box">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <p class="step-title">Upload Offline JSON</p>
+                Select the Assessment Year, choose <strong>Offline (Utility Upload)</strong>, and drag the downloaded JSON file.
+              </div>
+            </div>
+            <div class="step-box">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <p class="step-title">E-Verify Return</p>
+                Review details, click submit, and verify using Aadhaar OTP / EVC.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- In-app Legal disclaimer -->
+        <p style="font-size: 9px; color: var(--text-muted); text-align: center; margin-top: 14px; line-height: 1.3;">
+          Disclaimer: Taxmate calculations are for informational purposes. Users are responsible for verifying data before filing.
+        </p>
+      </div>
+
     </div>
+    
+    <!-- Legal Footer inside Mobile Viewport -->
+    <div class="legal-footer" style="padding: 10px 20px; background: rgba(0,0,0,0.5); border-top: 1px solid var(--border-color); display: flex; justify-content: center; gap: 15px;">
+      <span onclick="openLegalModal('privacy')">Privacy Policy</span>
+      <span onclick="openLegalModal('terms')">Terms</span>
+      <span onclick="openLegalModal('disclaimer')">Disclaimer</span>
+    </div>
+    
+  </div>
+</div>
+
+<!-- Modal dialogues for legal assets -->
+<div id="modal-privacy" class="modal-overlay">
+  <div class="modal-content">
+    <span class="modal-close-btn" onclick="closeLegalModal('privacy')">&times;</span>
+    <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">Privacy Policy</h2>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;"><strong>TaxMate AI</strong> operates strictly as an offline client-side utility.</p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">- **Zero Data Collection**: We do not upload your documents (Form 16, AIS, broker sheets) to any server.</p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">- **No Tracking**: There are no remote logs, logins, tracking SDKs, or cloud connections.</p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">- **At-Rest Protection**: All saved profiles are encrypted locally using AES-256 keys housed in secure system enclaves.</p>
+  </div>
+</div>
+
+<div id="modal-terms" class="modal-overlay">
+  <div class="modal-content">
+    <span class="modal-close-btn" onclick="closeLegalModal('terms')">&times;</span>
+    <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">Terms & Conditions</h2>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">By running TaxMate AI, you agree to these offline usage conditions:</p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">- **Independent Helper**: This application is not affiliated with the Indian Income Tax Department or any Government system.</p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">- **Filing Responsibility**: The app prepares portal-compatible JSON payloads. You are solely responsible for verifying correctness before e-Filing.</p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">- **Software Warranty**: Calculations are provided "as is" for advice. Developers accept no liability for interest or tax penalties.</p>
+  </div>
+</div>
+
+<div id="modal-disclaimer" class="modal-overlay">
+  <div class="modal-content">
+    <span class="modal-close-btn" onclick="closeLegalModal('disclaimer')">&times;</span>
+    <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 15px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">General Disclaimer</h2>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;"><strong>Important Legal Notice:</strong></p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">Tax calculations, comparisons, eligibility metrics, and reconciliation reviews generated by TaxMate AI are purely for educational and preparation guidance.</p>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">You must verify all figures, salary items, TDS records, and stock capital gains offsets directly against your official Form 26AS, AIS, and income logs before upload to the Income Tax Portal. We do not transmit or submit documents directly to Government servers.</p>
   </div>
 </div>
 

@@ -1,22 +1,23 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Text, ScrollView, TouchableOpacity, Switch, TextInput } from 'react-native';
+import { View, StyleSheet, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { ParsedForm16, ParsedCapitalGains } from '../utils/parsers';
 import { compareRegimes, TaxInput, TaxBreakdown } from '../utils/taxCalculator';
 import { Card } from '../components/Card';
 import { ComparisonChart } from '../components/ComparisonChart';
+import { ParsedAisData } from '../../App';
 
 interface DashboardProps {
   form16: ParsedForm16;
   capGains?: ParsedCapitalGains;
-  ais?: { dividendIncome: number; interestIncome: number; otherIncome: number; };
+  ais?: ParsedAisData;
   onReset: () => void;
   onLockPremium: () => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ form16, capGains, ais, onReset, onLockPremium }) => {
   // Input states initialized from parsed data
-  const [section80C, setSection80C] = useState('150000'); // Default common deduction for demonstration
-  const [section80D, setSection80D] = useState('25000');  // Health insurance deduction
+  const [section80C, setSection80C] = useState('150000'); 
+  const [section80D, setSection80D] = useState('25000');  
   const [hraExemption, setHraExemption] = useState('0');
   
   // Tax Input assembly
@@ -39,11 +40,16 @@ export const Dashboard: React.FC<DashboardProps> = ({ form16, capGains, ais, onR
       ltcgEquity: capGains?.ltcg || 0,
       otherGains: 0,
     },
-    otherIncome: (ais?.dividendIncome || 0) + (ais?.interestIncome || 0) + (ais?.otherIncome || 0),
+    otherIncome: (ais?.dividendIncome || 0) + (ais?.interestIncome || 0),
   };
 
   const comparison = compareRegimes(taxInput);
-  const recommendedBreakdown = comparison.recommendedRegime === 'OLD' ? comparison.oldRegime : comparison.newRegime;
+  
+  // Active selected regime tab
+  const [activeRegime, setActiveRegime] = useState<'NEW' | 'OLD'>(comparison.recommendedRegime);
+
+  const activeBreakdown = activeRegime === 'NEW' ? comparison.newRegime : comparison.oldRegime;
+  const balance = activeBreakdown.totalTaxPayable - (form16.totalTdsDeducted || 0);
 
   const formatCurrency = (val: number) => {
     return '₹' + Math.round(val).toLocaleString('en-IN');
@@ -68,6 +74,43 @@ export const Dashboard: React.FC<DashboardProps> = ({ form16, capGains, ais, onR
         <Text style={styles.bannerDesc}>
           By selecting the {comparison.recommendedRegime === 'NEW' ? 'New' : 'Old'} Regime, you save{' '}
           <Text style={styles.savingsHighlight}>{formatCurrency(comparison.taxDifference)}</Text> in tax liability.
+        </Text>
+      </Card>
+
+      {/* Active Regime Selection Toggle */}
+      <View style={styles.tabContainer}>
+        <TouchableOpacity 
+          style={[styles.tabButton, activeRegime === 'NEW' ? styles.activeTab : null]} 
+          onPress={() => setActiveRegime('NEW')}
+        >
+          <Text style={[styles.tabText, activeRegime === 'NEW' ? styles.activeTabText : null]}>New Regime</Text>
+        </TouchableOpacity>
+        <TouchableOpacity 
+          style={[styles.tabButton, activeRegime === 'OLD' ? styles.activeTab : null]} 
+          onPress={() => setActiveRegime('OLD')}
+        >
+          <Text style={[styles.tabText, activeRegime === 'OLD' ? styles.activeTabText : null]}>Old Regime</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Highlighted Balance Card (Refund/Due Status) */}
+      <Card 
+        variant={balance < 0 ? 'success' : balance > 0 ? 'warning' : 'accent'}
+        style={styles.balanceHighlightCard}
+      >
+        <Text style={styles.balanceTitle}>TAX STATUS ({activeRegime === 'NEW' ? 'NEW REGIME' : 'OLD REGIME'})</Text>
+        <Text style={[
+          styles.balanceAmount, 
+          balance < 0 ? styles.greenText : balance > 0 ? styles.redText : styles.blueText
+        ]}>
+          {balance > 0 ? `Pay ${formatCurrency(balance)}` : balance < 0 ? `Refund ${formatCurrency(Math.abs(balance))}` : '₹0'}
+        </Text>
+        <Text style={styles.balanceDesc}>
+          {balance > 0 
+            ? 'You have an outstanding tax liability to pay.' 
+            : balance < 0 
+            ? 'You are eligible for a tax refund!' 
+            : 'Your computed tax is fully paid by TDS.'}
         </Text>
       </Card>
 
@@ -145,7 +188,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ form16, capGains, ais, onR
 
         {/* Exemptions */}
         <View style={styles.tableRow}>
-          <Text style={[styles.col, styles.colLabel]}>Exemptions (HRA, LTA, etc.)</Text>
+          <Text style={[styles.col, styles.colLabel]}>Exemptions (HRA, etc.)</Text>
           <Text style={[styles.col, styles.colVal, styles.redText]}>- {formatCurrency(comparison.oldRegime.exemptionsTotal)}</Text>
           <Text style={[styles.col, styles.colVal]}>Exempt u/s 115BAC</Text>
         </View>
@@ -308,6 +351,54 @@ const styles = StyleSheet.create({
     color: '#10b981',
     fontWeight: '800',
   },
+  tabContainer: {
+    flexDirection: 'row',
+    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    padding: 4,
+    marginBottom: 16,
+  },
+  tabButton: {
+    flex: 1,
+    paddingVertical: 10,
+    alignItems: 'center',
+    borderRadius: 8,
+  },
+  activeTab: {
+    backgroundColor: '#6366f1',
+  },
+  tabText: {
+    color: '#94a3b8',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  activeTabText: {
+    color: '#ffffff',
+  },
+  balanceHighlightCard: {
+    alignItems: 'center',
+    paddingVertical: 20,
+    borderWidth: 2,
+  },
+  balanceTitle: {
+    color: '#94a3b8',
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1,
+    marginBottom: 4,
+  },
+  balanceAmount: {
+    fontSize: 32,
+    fontWeight: '800',
+    marginBottom: 6,
+  },
+  balanceDesc: {
+    color: '#cbd5e1',
+    fontSize: 13,
+    textAlign: 'center',
+  },
   inputDesc: {
     color: '#94a3b8',
     fontSize: 12,
@@ -380,6 +471,9 @@ const styles = StyleSheet.create({
   },
   greenText: {
     color: '#10b981',
+  },
+  blueText: {
+    color: '#6366f1',
   },
   premiumButton: {
     backgroundColor: '#6366f1',

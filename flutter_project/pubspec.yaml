@@ -1,0 +1,59 @@
+name: tax_mate_ai
+description: "Offline AI-Powered ITR-1 & ITR-2 Preparation Assistant"
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Navigation
+  go_router: ^13.0.0
+
+  # State Management
+  flutter_riverpod: ^2.4.9
+  riverpod_annotation: ^2.3.3
+
+  # Secure Storage & SQLite Databases
+  flutter_secure_storage: ^9.0.0
+  sqflite: ^2.3.0
+  # sqlcipher is used for encrypted SQLite at rest
+  sqflite_common_ffi: ^2.3.0
+
+  # Serialization
+  json_annotation: ^4.8.1
+  freezed_annotation: ^2.4.1
+
+  # Local PDF processing
+  syncfusion_flutter_pdf: ^24.2.7
+
+  # Offline OCR (Google ML Kit)
+  google_mlkit_text_recognition: ^0.11.0
+
+  # local AI inference (TinyBERT classification)
+  onnxruntime: ^0.2.0
+
+  # Charts
+  fl_chart: ^0.66.0
+
+  # Encryption utilities
+  encrypt: ^5.0.3
+
+  # Styling icons
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.8
+  freezed: ^2.4.7
+  json_serializable: ^6.7.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/config/tax_regime_rules.json
+    - assets/models/tinybert_classifier.onnx
