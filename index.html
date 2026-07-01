@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAX CRAB - Cut your taxes, keep your gains</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090a0f;
+      --panel-bg: rgba(20, 24, 38, 0.7);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #1e1b4b, #0f172a, #020617);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 40px 20px;
+    }
+
+    .main-container {
+      display: flex;
+      flex-direction: row;
+      gap: 50px;
+      max-width: 1200px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Left Side: Desktop presentation / explanation */
+    .promo-section {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .promo-section h1 {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #a5b4fc, #6366f1, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .promo-section p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #818cf8;
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    /* Right Side: High Fidelity Mobile Device Mockup */
+    .mobile-frame {
+      width: 390px;
+      height: 820px;
+      border-radius: 50px;
+      background: #000000;
+      border: 12px solid #22252a;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Camera Notch */
+    .mobile-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 25px;
+      background: #000;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      z-index: 999;
+    }
+
+    /* Inside the App */
+    .app-viewport {
+      flex: 1;
+      background: var(--bg-dark);
+      overflow-y: auto;
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+      scrollbar-width: none;
+    }
+    
+    .app-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .app-header {
+      padding: 16px 20px 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .app-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* App Views */
+    .app-screen {
+      display: none;
+      padding: 0 20px 24px 20px;
+    }
+
+    .app-screen.active {
+      display: block;
+    }
+
+    /* Glassmorphic card styling */
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    /* Upload area button styles */
+    .upload-area {
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .upload-area p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .upload-area small {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .file-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-status {
+      display: none;
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--success);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Common input styling */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: var(--success-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Comparison Banner styles */
+    .recommendation-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(52, 211, 153, 0.05));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .recommendation-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--success);
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .recommendation-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .recommendation-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .recommendation-desc span {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* Simple Table UI */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 10px 0;
+      text-align: right;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .data-table th:first-child, .data-table td:first-child {
+      text-align: left;
+    }
+
+    .data-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .data-table td {
+      color: #e2e8f0;
+    }
+
+    .data-table tr.total-row td {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text-main);
+      border-bottom: none;
+      padding-top: 14px;
+    }
+
+    .text-red {
+      color: var(--danger) !important;
+    }
+
+    .text-green {
+      color: var(--success) !important;
+    }
+
+    /* Custom Switch Container */
+    .switch-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Svg Chart Box */
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .chart-bar-labels {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .chart-bar-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chart-label-text {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chart-label-val {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Pre-fill quick option */
+    .quick-prefill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .quick-prefill p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .badge-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .badge-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Payment Screen / Premium Plan Details */
+    .premium-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .premium-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .premium-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .premium-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .premium-feature-item span {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    /* Privacy Lock badge */
+    .privacy-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 14px;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+  <!-- Left Side: Desktop Presentation -->
+  <div class="promo-section">
+    <div class="feature-badge">⚡ Offline & Secure Client-Side Engine</div>
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+      <img src="./assets/icon.png" alt="Tax Crab Logo" style="width: 60px; height: 60px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.1);">
+      <h1 style="margin-bottom: 0; font-size: 42px; font-weight: 800; background: linear-gradient(135deg, #f97316, #fb923c, #14b8a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">TAX CRAB</h1>
+    </div>
+    <p style="font-size: 18px; font-weight: 600; color: #fb923c; margin-bottom: 12px;">Helps in cutting your taxes</p>
+    <p>Compare tax regimes under the revised FY 2025-26 rules and calculate your income tax with 100% data privacy. Upload documents locally, import stock gains, and find your optimized refund strategy.</p>
+    
+    <ul class="feature-list" style="margin-bottom: 30px;">
+      <li><strong>Offline PDF Parser</strong>: Extract salary details from Form 16 and dividend incomes from AIS instantly.</li>
+      <li><strong>Multiple Broker Imports</strong>: Seamless parsing of capital gains Excel reports (Zerodha, Upstox, Groww, ICICI Direct).</li>
+      <li><strong>Storage Access Only</strong>: Zero unnecessary permissions. Designed for complete privacy.</li>
+      <li><strong>Ad-Free Forever</strong>: Unlocked premium tools with a single Google Play payment.</li>
+    </ul>
+
+    <div class="card" style="background: rgba(255, 255, 255, 0.02); margin-bottom: 0;">
+      <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 8px;"><strong>💡 Interactive Simulator</strong></p>
+      <p style="font-size: 12px; color: var(--text-muted);">Use the interactive phone mockup on the right to load test files, check how the calculations work, and verify the slab details.</p>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+        <button id="sim-my-password" onclick="simulateUpload('my_password.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate my_password.pdf</button>
+        <button id="sim-part-a" onclick="simulateUpload('form_16_part_a.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate form_16_part_a.pdf</button>
+        <button id="sim-part-b" onclick="simulateUpload('form_16_part_b.pdf')" class="btn btn-secondary" style="padding: 8px; font-size: 12px; width: 100%;">Simulate form_16_part_b.pdf</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Mobile Mockup -->
+  <div class="mobile-frame">
+    <div class="mobile-notch"></div>
+    <div class="app-viewport">
+      
+      <!-- SCREEN 1: UPLOAD SCREEN -->
+      <div id="screen-upload" class="app-screen active">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; display: flex; align-items: center; gap: 10px;">
+          <img src="./assets/icon.png" alt="Logo" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+          <div>
+            <span class="app-title">Tax Crab</span>
+            <p class="app-subtitle">Select Documents to Compare Slabs</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <h3 class="card-title">1. Form 16 PDF(s)</h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload your Form 16. We automatically detect and parse both Part A (TDS details) and Part B (Salary & Deductions). You can upload multiple Form 16s if you switched jobs.</p>
+          
+          <div id="form16-list" style="margin-bottom: 12px;">
+            <!-- Uploaded Form 16s will appear here -->
+          </div>
+
+          <div class="upload-area" id="form16-upload-area">
+            <span class="upload-icon">📄</span>
+            <p id="form16-upload-text">Select Form 16 PDF</p>
+            <small>Supports TRACES Form 16 Part A and Part B</small>
+            <input type="file" id="form16-file" class="file-input" accept=".pdf" onchange="handleForm16Upload(event)">
+          </div>
+          
+          <!-- Hidden password prompt container for Form 16 -->
+          <div id="form16-password-prompt" style="display: none; margin-top: 12px; padding: 12px; border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 8px; background: rgba(234, 179, 8, 0.05);">
+            <p style="font-size: 12px; color: #fbbf24; margin-bottom: 8px;"><strong>Password Required</strong><br/>This PDF appears to be protected.</p>
+            <input type="password" id="form16-password-input" class="form-control" placeholder="Enter PDF Password" style="margin-bottom: 8px;">
+            <button type="button" class="btn btn-primary" onclick="submitForm16Password()" style="font-size: 12px; padding: 6px 12px;">Unlock & Parse</button>
+          </div>
+        </div>
+
+        <div class="card" id="missing-part-card" style="margin-bottom: 16px; display: none; border-color: rgba(234, 179, 8, 0.4); background: rgba(234, 179, 8, 0.05);">
+          <h3 class="card-title text-warning" id="missing-part-label">Upload Missing Part</h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;" id="missing-part-desc">Upload the missing part of Form 16.</p>
+          <div class="upload-area" style="border-color: rgba(234, 179, 8, 0.3);">
+            <span class="upload-icon">📄</span>
+            <p>Select PDF File</p>
+            <input type="file" id="missing-part-file" class="file-input" accept=".pdf" onchange="handleMissingPartUpload(event)">
+          </div>
+          <div id="missing-part-status" class="upload-status">
+            <span>📄 Merged</span>
+            <span class="text-green">✓</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <h3 class="card-title">2. AIS PDF (Annual Information Statement)</h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload your AIS from the Income Tax Portal. Parses dividend, interest, and other income sources to cross-verify with Form 16.</p>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label">PDF Password <span style="color: #64748b; font-weight: 400;">(PAN in lowercase + DOB ddmmyyyy)</span></label>
+            <input type="password" id="ais-password" class="form-control" placeholder="e.g. abcde1234f01011990" value="">
+          </div>
+          <div class="upload-area">
+            <span class="upload-icon">🏛️</span>
+            <p>Select AIS PDF</p>
+            <small>Password-protected PDF supported</small>
+            <input type="file" id="ais-file" class="file-input" accept=".pdf" onchange="handleAisUpload(event)">
+          </div>
+          <div id="ais-status" class="upload-status">
+            <span>🏛️ AIS.pdf (Parsed)</span>
+            <span class="text-green">✓</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+          <h3 class="card-title">3. Capital Gains Excel (Optional)</h3>
+          <div class="upload-area">
+            <span class="upload-icon">📊</span>
+            <p>Upload Broker Statement</p>
+            <small>Zerodha, Upstox, Groww, ICICI Direct</small>
+            <input type="file" id="broker-file" class="file-input" accept=".xlsx,.xls,.csv" onchange="handleBrokerUpload(event)">
+          </div>
+          <div id="broker-status" class="upload-status">
+            <span>📊 zerodha_cg.xlsx (Parsed)</span>
+            <span class="text-green">✓</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btn-calculate" onclick="goToDashboard()" style="margin-bottom: 20px;" disabled>
+          Compare Regimes & Calculate
+        </button>
+
+        <div class="privacy-badge">
+          🔒 Offline Parsing: Files are processed locally. No storage upload or cloud sending.
+        </div>
+      </div>
+
+      <!-- SCREEN 2: DASHBOARD SCREEN -->
+      <div id="screen-dashboard" class="app-screen">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 12px;">
+          <div>
+            <span class="app-title" style="font-size: 18px;">Tax Dashboard</span>
+            <p class="app-subtitle">FY 2025-26 (AY 2026-27)</p>
+          </div>
+          <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="goToUpload()">Reset</button>
+        </div>
+
+        <!-- Recommended Regime Banner -->
+        <div class="recommendation-banner" id="rec-banner">
+          <p class="recommendation-title">RECOMMENDED DECISION</p>
+          <h2 class="recommendation-value" id="rec-regime-title">New Tax Regime</h2>
+          <p class="recommendation-desc">You will save <span id="rec-savings">₹2,49,600</span> in tax by choosing this regime.</p>
+        </div>
+
+        <!-- SVG Chart representation -->
+        <div class="card">
+          <h3 class="card-title">Visual Comparison</h3>
+          <div class="chart-box">
+            <svg id="svg-chart" width="280" height="150">
+              <defs>
+                <linearGradient id="g-old" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#be123c" stop-opacity="0.2"/>
+                </linearGradient>
+                <linearGradient id="g-new" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#047857" stop-opacity="0.2"/>
+                </linearGradient>
+              </defs>
+              <!-- grid lines -->
+              <line x1="30" y1="20" x2="260" y2="20" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
+              <line x1="30" y1="70" x2="260" y2="70" stroke="#334155" stroke-width="0.5" stroke-dasharray="4"/>
+              <line x1="30" y1="120" x2="260" y2="120" stroke="#334155" stroke-width="1"/>
+              <!-- Old Bar -->
+              <rect id="bar-old" x="65" y="20" width="40" height="100" rx="4" fill="url(#g-old)"/>
+              <!-- New Bar -->
+              <rect id="bar-new" x="175" y="45" width="40" height="75" rx="4" fill="url(#g-new)"/>
+            </svg>
+            <div class="chart-bar-labels">
+              <div class="chart-bar-label">
+                <span class="chart-label-val text-red" id="lbl-old-tax">₹6,57,749</span>
+                <span class="chart-label-text">Old Regime</span>
+              </div>
+              <div class="chart-bar-label">
+                <span class="chart-label-val text-green" id="lbl-new-tax">₹4,08,149</span>
+                <span class="chart-label-text">New Regime</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adjustments Section -->
+        <div class="card">
+          <h3 class="card-title">Adjust Deductions (Old Regime)</h3>
+          <div class="form-group">
+            <label class="form-label">Sec 80C Investments</label>
+            <input type="number" id="inp-80c" class="form-control" value="150000" oninput="recalculateAndRender()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sec 80D Health Insurance</label>
+            <input type="number" id="inp-80d" class="form-control" value="25000" oninput="recalculateAndRender()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Exempt HRA Amount</label>
+            <input type="number" id="inp-hra" class="form-control" value="0" oninput="recalculateAndRender()">
+          </div>
+        </div>
+
+        <!-- Slabs table side-by-side -->
+        <div class="card">
+          <h3 class="card-title">Tax Computation Details</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Calculation Line</th>
+                <th>Old</th>
+                <th>New</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gross Salary</td>
+                <td id="tbl-old-gross">₹27,83,169</td>
+                <td id="tbl-new-gross">₹27,83,169</td>
+              </tr>
+              <tr>
+                <td>Std. Deduction</td>
+                <td class="text-red">- ₹50,000</td>
+                <td class="text-green">- ₹75,000</td>
+              </tr>
+              <tr>
+                <td>HRA / Exemptions</td>
+                <td id="tbl-old-exemp" class="text-red">- ₹0</td>
+                <td>N/A</td>
+              </tr>
+              <tr>
+                <td>Chapter VI-A Deductions</td>
+                <td id="tbl-old-ded" class="text-red">- ₹1,75,000</td>
+                <td>N/A</td>
+              </tr>
+              <tr id="row-capgains" style="display: none;">
+                <td>Stock Capital Gains</td>
+                <td id="tbl-old-cg">₹0</td>
+                <td id="tbl-new-cg">₹0</td>
+              </tr>
+              <tr id="row-ais-dividend" style="display: none;">
+                <td>Dividend Income (AIS)</td>
+                <td id="tbl-old-dividend">₹0</td>
+                <td id="tbl-new-dividend">₹0</td>
+              </tr>
+              <tr id="row-ais-interest" style="display: none;">
+                <td>Interest Income (AIS)</td>
+                <td id="tbl-old-interest">₹0</td>
+                <td id="tbl-new-interest">₹0</td>
+              </tr>
+              <tr id="row-ais-other" style="display: none;">
+                <td>Other Sources (AIS)</td>
+                <td id="tbl-old-other">₹0</td>
+                <td id="tbl-new-other">₹0</td>
+              </tr>
+              <tr style="background: rgba(255,255,255,0.02)">
+                <td style="font-weight: bold;">Taxable Income</td>
+                <td id="tbl-old-taxable" style="font-weight: bold;">₹25,58,169</td>
+                <td id="tbl-new-taxable" style="font-weight: bold;">₹27,08,169</td>
+              </tr>
+              <tr>
+                <td>Slab Tax</td>
+                <td id="tbl-old-slabtax">₹5,79,951</td>
+                <td id="tbl-new-slabtax">₹3,92,451</td>
+              </tr>
+              <tr>
+                <td>Rebate u/s 87A</td>
+                <td id="tbl-old-rebate">₹0</td>
+                <td id="tbl-new-rebate">₹0</td>
+              </tr>
+              <tr>
+                <td>Cess (4%)</td>
+                <td id="tbl-old-cess">₹23,198</td>
+                <td id="tbl-new-cess">₹15,698</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total Tax Computed</td>
+                <td id="tbl-old-total" class="text-red">₹6,03,149</td>
+                <td id="tbl-new-total" class="text-green">₹4,08,149</td>
+              </tr>
+              <tr>
+                <td>TDS Deducted (Form 16)</td>
+                <td id="tbl-old-tds">- ₹0</td>
+                <td id="tbl-new-tds">- ₹0</td>
+              </tr>
+              <tr style="background: rgba(255,255,255,0.05)">
+                <td style="font-weight: 800;">Extra Tax Due / (Refund)</td>
+                <td id="tbl-old-balance" style="font-weight: 800; color: #fbbf24;">₹0</td>
+                <td id="tbl-new-balance" style="font-weight: 800; color: #fbbf24;">₹0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pay Button -->
+        <button type="button" class="btn btn-primary" onclick="goToPayment()" style="margin-bottom: 12px;">
+          ✨ Unlock Pre-Filled ITR JSON
+        </button>
+      </div>
+
+      <!-- SCREEN 3: PAYMENT SCREEN -->
+      <div id="screen-payment" class="app-screen">
+        <div class="app-header" style="padding-left: 0; padding-right: 0; margin-bottom: 24px;">
+          <button type="button" class="badge-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" onclick="backToDashboard()">← Back</button>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 28px;">
+          <h2 class="premium-title">Go Pro</h2>
+          <p class="premium-subtitle">Unlocks instant pre-filled ITR filing forms</p>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--primary); background: rgba(99,102,241,0.08);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+            <span style="font-size: 16px; font-weight: 800; color: #fff;">PRO LICENSE</span>
+            <span style="font-size: 24px; font-weight: 800; color: #fff;">₹499 <small style="font-size: 11px; color: var(--text-muted); font-weight: 400;">/ one-time</small></span>
+          </div>
+
+          <div class="premium-feature-list">
+            <div class="premium-feature-item">
+              <span>✓</span> Export ITR-1 & ITR-2 pre-filled JSON
+            </div>
+            <div class="premium-feature-item">
+              <span>✓</span> Auto-calculates short/long term gains
+            </div>
+            <div class="premium-feature-item">
+              <span>✓</span> 100% offline security & data storage
+            </div>
+            <div class="premium-feature-item">
+              <span>✓</span> 0% advertisements. 100% focused utility.
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-success" onclick="triggerGooglePlayPayment()" style="margin-top: 14px;">
+            🚀 Pay with Google Play
+          </button>
+          
+          <div style="font-size: 10px; color: var(--text-muted); text-align: center; margin-top: 8px;">
+            Google Play billing services. Transact securely.
+          </div>
+        </div>
+
+        <div class="privacy-badge" style="margin-top: 24px;">
+          Your purchase keeps this app ad-free and protects user data from advertising platforms. Thank you for your support!
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
